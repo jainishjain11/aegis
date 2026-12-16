@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; margin: 0; background: #020617; color: #e2e8f0; overflow: hidden; }
+
+@layer components {
+  .glass { @apply rounded-xl border border-cyan-400/20 bg-slate-950/70 shadow-2xl backdrop-blur-md; }
+  .field { @apply w-full rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-xs text-slate-100 outline-none focus:border-cyan-400; }
+  .btn { @apply inline-flex items-center justify-center gap-1 rounded-md border border-slate-600 bg-slate-800/80 px-2 py-1 text-xs hover:border-cyan-400; }
+}
