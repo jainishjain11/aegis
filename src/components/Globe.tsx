@@ -16,6 +16,7 @@ interface Props {
   focus: FocusRequest | null;
   onSelect: (id: string | null) => void;
   spin: boolean;
+  active: boolean;
 }
 
 const SPIN_RATE = Cesium.Math.toRadians(2); // degrees per second: one turn every 3 minutes
@@ -38,7 +39,7 @@ function beltEntity(innerL: number, outerL: number, color: Cesium.Color): Cesium
   };
 }
 
-export default function Globe({ states, visibleIds, selected, time, overlays, focus, onSelect, spin }: Props) {
+export default function Globe({ states, visibleIds, selected, time, overlays, focus, onSelect, spin, active }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Cesium.Viewer | null>(null);
   const pointsRef = useRef<Cesium.PointPrimitiveCollection | null>(null);
@@ -159,6 +160,10 @@ export default function Globe({ states, visibleIds, selected, time, overlays, fo
       if (!seen.has(id)) { points.remove(p); byId.current.delete(id); }
     });
   }, [states, visibleIds, selected]);
+
+  useEffect(() => {
+    if (viewerRef.current) viewerRef.current.useDefaultRenderLoop = active;
+  }, [active]);
 
   const selectedSat = selected?.sat;
   const minute = Math.floor(time.getTime() / 10000);

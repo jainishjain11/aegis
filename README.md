@@ -1,4 +1,4 @@
-# Satellite Vulnerability Mapper 2026
+# AEGIS-Orbital
 
 ## Quick start (Node 18+)
 
@@ -8,10 +8,12 @@
 
 `npm run build` makes a production bundle; `npm run typecheck` runs TypeScript.
 
-## v2
-- Glass HUD with fallbacks for reduced transparency and motion.
-- The Earth rotates continuously (2°/s); it pauses while you drag or after a zoom, and there is a pause button.
-- Vite floor raised to 5.4.21 (security fixes); Node 18.18+ declared.
+## Pages
+`#/` overview · `#/tracker` 3D globe · `#/weather` · `#/analytics` · `#/copilot`
+
+## Deploy to Vercel
+Import the folder; `vercel.json` is included. Set `VITE_CESIUM_ION_TOKEN` in project settings only if you want Ion imagery
+(it is visible in the browser bundle, so restrict the token to your domain).
 
 ## Data
 - **TLEs:** CelesTrak `active` group, cached 2 h (CelesTrak blocks repeated downloads).

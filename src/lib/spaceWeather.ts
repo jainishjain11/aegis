@@ -56,7 +56,7 @@ export function fallbackForecast(now = Date.now()): KpSample[] {
 }
 
 export const fallbackWeather = (): SpaceWeather => ({
-  kp: 2.33, windSpeed: 420, bz: null, forecast: fallbackForecast(),
+  kp: 2.33, windSpeed: 420, bz: null, density: null, forecast: fallbackForecast(),
   live: { kp: false, wind: false, forecast: false },
 });
 
@@ -78,6 +78,7 @@ export async function loadSpaceWeather(): Promise<SpaceWeather> {
   if (wind.status === 'fulfilled') {
     const v = latest(toRows(wind.value), 'proton_speed');
     if (v !== null) { out.windSpeed = v; out.live.wind = true; }
+    out.density = latest(toRows(wind.value), 'proton_density');
   }
   if (mag.status === 'fulfilled') out.bz = latest(toRows(mag.value), 'bz_gsm');
   if (forecast.status === 'fulfilled') {

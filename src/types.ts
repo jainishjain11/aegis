@@ -56,6 +56,7 @@ export interface SpaceWeather {
   kp: number;
   windSpeed: number;
   bz: number | null;
+  density: number | null; // protons per cm^3
   forecast: KpSample[];
   live: { kp: boolean; wind: boolean; forecast: boolean };
 }

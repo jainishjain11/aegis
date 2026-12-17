@@ -2,16 +2,16 @@ import { Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { answer, askLlm, type LlmConfig, type Provider, type Snapshot } from '../lib/copilot';
 
-interface Props { snapshot: Snapshot; onClose: () => void; onSim: (kp: number | null) => void; onSelect: (id: string) => void; hidden: boolean; }
+interface Props { snapshot: Snapshot; onClose: () => void; onSim: (kp: number | null) => void; onSelect: (id: string) => void; hidden: boolean; page: boolean; }
 interface Message { from: 'you' | 'ai'; text: string; }
 
 const DEFAULTS: Record<Provider, { model: string; baseUrl: string }> = {
   anthropic: { model: 'claude-sonnet-5-5', baseUrl: '' },
   openai: { model: '', baseUrl: 'https://api.openai.com/v1' },
 };
-const SUGGESTIONS = ['Which satellites are in the SAA right now?', 'Summarize high-risk assets', 'Simulate G4 storm Kp=8'];
+const SUGGESTIONS = ['Summarize high-risk assets', 'Which satellites are in the SAA?', 'Simulate G4 storm Kp=8'];
 
-export default function Copilot({ snapshot, onClose, onSim, onSelect, hidden }: Props) {
+export default function Copilot({ snapshot, onClose, onSim, onSelect, hidden, page }: Props) {
   const [messages, setMessages] = useState<Message[]>([{ from: 'ai', text: 'Ask about the live picture. Built-in rules work offline; add a key for free-form answers.' }]);
   const [input, setInput] = useState('');
   const [useLlm, setUseLlm] = useState(false);
@@ -41,10 +41,10 @@ export default function Copilot({ snapshot, onClose, onSim, onSelect, hidden }: 
   const submit = (e: FormEvent) => { e.preventDefault(); void ask(input); };
 
   return (
-    <aside className={`glass absolute bottom-32 right-3 top-24 z-30 w-96 flex-col gap-2 p-3 ${hidden ? 'hidden' : 'flex'}`}>
+    <aside className={`glass flex-col gap-2 p-3 ${page ? 'relative mx-auto h-[calc(100vh-13rem)] min-h-[24rem] w-full max-w-4xl' : 'absolute bottom-32 right-3 top-24 z-30 w-96'} ${hidden ? 'hidden' : 'flex'}`}>
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold text-cyan-300">AI Copilot</h2>
-        <button className="btn" onClick={onClose} aria-label="Close copilot"><X size={12} /></button>
+        <h2 className="text-sm font-bold text-cyan-300">AEGIS-Orbital AI Analyst</h2>
+        {!page && <button className="btn" onClick={onClose} aria-label="Close copilot"><X size={12} /></button>}
       </div>
       <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={useLlm} onChange={(e) => setUseLlm(e.target.checked)} /> Use my own LLM API key</label>
       {useLlm && (
