@@ -10,7 +10,7 @@ export default function ConjunctionPanel({ items, onZoom, onClose }: { items: Co
       </div>
       {!items.length && <p className="text-slate-400">No close pairs at this timestamp.</p>}
       {items.slice(0, 50).map((c) => (
-        <button key={`${c.a.sat.id}-${c.b.sat.id}`} onClick={() => onZoom(c)} className="mb-1 flex w-full items-center gap-2 rounded border border-slate-800 p-1 text-left hover:border-amber-400">
+        <button key={`${c.a.sat.id}-${c.b.sat.id}`} onClick={() => onZoom(c)} className="mb-1 flex w-full items-center gap-2 rounded border border-white/10 bg-white/5 p-1 text-left hover:border-amber-400">
           <ZoomIn size={12} />
           <span className="flex-1">
             {c.a.sat.name} ↔ {c.b.sat.name}

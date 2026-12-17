@@ -5,7 +5,31 @@
 html, body, #root { height: 100%; margin: 0; background: #020617; color: #e2e8f0; overflow: hidden; }
 
 @layer components {
-  .glass { @apply rounded-xl border border-cyan-400/20 bg-slate-950/70 shadow-2xl backdrop-blur-md; }
-  .field { @apply w-full rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-xs text-slate-100 outline-none focus:border-cyan-400; }
-  .btn { @apply inline-flex items-center justify-center gap-1 rounded-md border border-slate-600 bg-slate-800/80 px-2 py-1 text-xs hover:border-cyan-400; }
+  .glass {
+    @apply rounded-2xl border border-white/10;
+    background: linear-gradient(145deg, rgba(30, 58, 95, 0.55), rgba(2, 6, 23, 0.62) 55%, rgba(30, 27, 75, 0.5));
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(34, 211, 238, 0.08);
+    animation: glass-in 0.28s ease-out;
+  }
+  .field { @apply w-full rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-100 outline-none transition focus:border-cyan-400/70 focus:bg-white/10; }
+  .btn { @apply inline-flex items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs transition hover:border-cyan-400/60 hover:bg-cyan-400/10; }
+}
+
+select.field option { background: #0f172a; }
+
+@keyframes glass-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+
+* { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transparent; }
+
+/* readable panels where backdrop blur is unsupported or unwanted */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(2, 6, 23, 0.92); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: rgba(2, 6, 23, 0.95); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass { animation: none; }
 }

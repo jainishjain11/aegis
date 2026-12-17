@@ -1,3 +1,4 @@
+import { Pause, Play } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import Globe, { type FocusRequest, type Overlays } from './components/Globe';
 import TopBar from './components/TopBar';
@@ -24,6 +25,8 @@ export default function App() {
   const [filters, setFilters] = useState<Filters>({ text: '', orbit: 'All', risk: 'All', constellation: 'All' });
   const [overlays, setOverlays] = useState<Overlays>({ saa: true, inner: false, outer: false });
   const [focus, setFocus] = useState<FocusRequest | null>(null);
+  const [spin, setSpin] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [pausedByZoom, setPausedByZoom] = useState(false);
   const [showAlerts, setShowAlerts] = useState(true);
   const [showCopilot, setShowCopilot] = useState(false);
 
@@ -61,7 +64,15 @@ export default function App() {
   const visibleIds = useMemo(() => new Set(results.map((s) => s.sat.id)), [results]);
   const selected = states.find((s) => s.sat.id === selectedId) ?? null;
 
-  const zoom = (point: SatState['ecf'], range: number) => setFocus({ point, range, nonce: Date.now() });
+  // a spinning camera would drift off a zoom target, so zooming pauses rotation
+  const zoom = (point: SatState['ecf'], range: number) => {
+    if (spin) { setSpin(false); setPausedByZoom(true); }
+    setFocus({ point, range, nonce: Date.now() });
+  };
+  const deselect = () => {
+    setSelectedId(null);
+    if (pausedByZoom) { setSpin(true); setPausedByZoom(false); }
+  };
   const pick = (id: string) => {
     setSelectedId(id);
     setShowCopilot(false);
@@ -75,7 +86,7 @@ export default function App() {
 
   return (
     <main className="relative h-full w-full">
-      <Globe states={states} visibleIds={visibleIds} selected={selected} time={time} overlays={overlays} focus={focus} onSelect={setSelectedId} />
+      <Globe states={states} visibleIds={visibleIds} selected={selected} time={time} overlays={overlays} focus={focus} onSelect={(id) => (id ? setSelectedId(id) : deselect())} spin={spin} />
       <TopBar
         kp={kp} kpLabel={simKp !== null ? 'simulated' : offset !== 0 ? 'forecast' : weather.live.kp ? 'live' : 'fallback'}
         wind={weather.windSpeed} windLive={weather.live.wind} bz={weather.bz}
@@ -83,9 +94,16 @@ export default function App() {
         conjunctions={conjunctions.length} source={source}
         onCopilot={() => setShowCopilot((v) => !v)} onConjunctions={() => setShowAlerts((v) => !v)}
       />
+      <button
+        className="glass absolute bottom-32 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 px-3 py-1.5 text-xs hover:text-cyan-300"
+        onClick={() => { setSpin(!spin); setPausedByZoom(false); }}
+        aria-pressed={spin}
+      >
+        {spin ? <Pause size={12} /> : <Play size={12} />} {spin ? 'Pause rotation' : 'Rotate Earth'}
+      </button>
       <Sidebar filters={filters} setFilters={setFilters} overlays={overlays} setOverlays={setOverlays} results={results} selectedId={selectedId} onPick={pick} />
       {showAlerts && <ConjunctionPanel items={conjunctions} onZoom={zoomPair} onClose={() => setShowAlerts(false)} />}
-      {selected && !showCopilot && <Inspector state={selected} onClose={() => setSelectedId(null)} onFocus={() => zoom(selected.ecf, 3000000)} />}
+      {selected && !showCopilot && <Inspector state={selected} onClose={deselect} onFocus={() => zoom(selected.ecf, 3000000)} />}
       <Copilot hidden={!showCopilot} snapshot={{ states, conjunctions, weather, kp, time, simKp }} onClose={() => setShowCopilot(false)} onSim={setSimKp} onSelect={setSelectedId} />
       <Scrubber offset={offset} setOffset={setOffset} time={time} kp={kp} forecast={weather.forecast} now={now} live={weather.live.forecast} simKp={simKp} onClearSim={() => setSimKp(null)} />
     </main>

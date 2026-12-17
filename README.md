@@ -8,6 +8,11 @@
 
 `npm run build` makes a production bundle; `npm run typecheck` runs TypeScript.
 
+## v2
+- Glass HUD with fallbacks for reduced transparency and motion.
+- The Earth rotates continuously (2°/s); it pauses while you drag or after a zoom, and there is a pause button.
+- Vite floor raised to 5.4.21 (security fixes); Node 18.18+ declared.
+
 ## Data
 - **TLEs:** CelesTrak `active` group, cached 2 h (CelesTrak blocks repeated downloads).
   Offline fallback: 15 real element sets from SatNOGS DB, epoch 15-16 Dec 2026.

@@ -59,7 +59,7 @@ export default function Copilot({ snapshot, onClose, onSim, onSelect, hidden }: 
         </div>
       )}
       <div className="min-h-0 flex-1 space-y-2 overflow-y-auto text-xs">
-        {messages.map((m, i) => <div key={i} className={`whitespace-pre-wrap rounded-lg p-2 ${m.from === 'you' ? 'ml-8 bg-cyan-900/60' : 'mr-4 bg-slate-800/80'}`}>{m.text}</div>)}
+        {messages.map((m, i) => <div key={i} className={`whitespace-pre-wrap rounded-lg p-2 ${m.from === 'you' ? 'ml-8 bg-cyan-900/60' : 'mr-4 bg-white/10'}`}>{m.text}</div>)}
         {busy && <div className="text-slate-400">Thinking…</div>}
         <div ref={end} />
       </div>

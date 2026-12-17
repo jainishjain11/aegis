@@ -15,7 +15,10 @@ interface Props {
   overlays: Overlays;
   focus: FocusRequest | null;
   onSelect: (id: string | null) => void;
+  spin: boolean;
 }
+
+const SPIN_RATE = Cesium.Math.toRadians(2); // degrees per second: one turn every 3 minutes
 
 const toCartesian = (p: Vec3) => new Cesium.Cartesian3(p.x * 1000, p.y * 1000, p.z * 1000);
 
@@ -35,7 +38,7 @@ function beltEntity(innerL: number, outerL: number, color: Cesium.Color): Cesium
   };
 }
 
-export default function Globe({ states, visibleIds, selected, time, overlays, focus, onSelect }: Props) {
+export default function Globe({ states, visibleIds, selected, time, overlays, focus, onSelect, spin }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<Cesium.Viewer | null>(null);
   const pointsRef = useRef<Cesium.PointPrimitiveCollection | null>(null);
@@ -44,6 +47,8 @@ export default function Globe({ states, visibleIds, selected, time, overlays, fo
   const overlayRef = useRef<Record<keyof Overlays, Cesium.Entity> | null>(null);
   const select = useRef(onSelect);
   select.current = onSelect;
+  const spinRef = useRef(spin);
+  spinRef.current = spin;
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
@@ -100,8 +105,29 @@ export default function Globe({ states, visibleIds, selected, time, overlays, fo
       select.current(hit ? (hit.id as string) : null);
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
+    // Orbit the camera westward about the polar axis so the Earth appears to turn eastward.
+    // Satellites and overlays stay fixed to the globe. Holding the mouse or touch pauses it.
+    let dragging = false;
+    let last = performance.now();
+    const down = () => { dragging = true; };
+    const up = () => { dragging = false; };
+    const canvas = viewer.scene.canvas;
+    canvas.addEventListener('pointerdown', down);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    const removeSpin = viewer.scene.preRender.addEventListener(() => {
+      const t = performance.now();
+      const dt = Math.min((t - last) / 1000, 0.1); // no jump after a background tab
+      last = t;
+      if (spinRef.current && !dragging) viewer.camera.rotate(Cesium.Cartesian3.UNIT_Z, SPIN_RATE * dt);
+    });
+
     const map = byId.current;
     return () => {
+      removeSpin();
+      canvas.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
       handler.destroy();
       viewer.destroy();
       viewerRef.current = null;

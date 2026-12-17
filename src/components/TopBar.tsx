@@ -9,7 +9,7 @@ interface Props {
 
 function Stat({ icon, label, value, tone = 'text-cyan-300', onClick }: { icon: ReactNode; label: string; value: ReactNode; tone?: string; onClick?: () => void }) {
   return (
-    <button onClick={onClick} disabled={!onClick} className="flex items-center gap-2 px-3 text-left">
+    <button onClick={onClick} disabled={!onClick} className="flex shrink-0 items-center gap-2 border-l border-white/10 px-3 text-left enabled:hover:bg-white/5">
       <span className={tone}>{icon}</span>
       <span>
         <span className="block text-[10px] uppercase tracking-widest text-slate-400">{label}</span>
@@ -21,7 +21,7 @@ function Stat({ icon, label, value, tone = 'text-cyan-300', onClick }: { icon: R
 
 export default function TopBar(p: Props) {
   return (
-    <header className="glass absolute left-3 right-3 top-3 z-20 flex flex-wrap items-center gap-y-2 py-2">
+    <header className="glass absolute left-3 right-3 top-3 z-20 flex items-center overflow-x-auto whitespace-nowrap py-2">
       <h1 className="px-3 text-sm font-bold tracking-wide">Satellite Vulnerability Mapper <span className="text-cyan-400">2026</span></h1>
       <Stat icon={<Activity size={16} />} label={`Kp (${p.kpLabel})`} value={p.kp.toFixed(2)} tone={p.kp >= 5 ? 'text-red-400' : p.kp >= 3 ? 'text-amber-300' : 'text-emerald-300'} />
       <Stat icon={<Wind size={16} />} label={`Solar wind${p.windLive ? '' : ' (fallback)'}`} value={`${Math.round(p.wind)} km/s${p.bz === null ? '' : ` · Bz ${p.bz.toFixed(1)}`}`} />
@@ -29,7 +29,7 @@ export default function TopBar(p: Props) {
       <Stat icon={<Radio size={16} />} label="High risk" value={p.highRisk} tone={p.highRisk ? 'text-orange-400' : 'text-emerald-300'} />
       <Stat icon={<AlertTriangle size={16} />} label="Conjunctions" value={p.conjunctions} tone={p.conjunctions ? 'text-amber-300' : 'text-emerald-300'} onClick={p.onConjunctions} />
       <span className="ml-auto px-2 text-[10px] uppercase text-slate-400">TLE: {p.source}</span>
-      <button className="btn mr-3" onClick={p.onCopilot}><Bot size={14} /> AI Copilot</button>
+      <button className="btn mr-3 shrink-0" onClick={p.onCopilot}><Bot size={14} /> AI Copilot</button>
     </header>
   );
 }

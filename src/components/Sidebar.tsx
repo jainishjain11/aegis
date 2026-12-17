@@ -32,7 +32,7 @@ export default function Sidebar({ filters, setFilters, overlays, setOverlays, re
           </select>
         </label>
       ))}
-      <div className="border-t border-slate-800 pt-2 text-xs">
+      <div className="border-t border-white/10 pt-2 text-xs">
         {([['saa', 'South Atlantic Anomaly'], ['inner', 'Inner Van Allen belt'], ['outer', 'Outer Van Allen belt']] as const).map(([k, label]) => (
           <label key={k} className="flex items-center gap-2 py-0.5">
             <input type="checkbox" checked={overlays[k]} onChange={(e) => setOverlays({ ...overlays, [k]: e.target.checked })} /> {label}
@@ -43,7 +43,7 @@ export default function Sidebar({ filters, setFilters, overlays, setOverlays, re
       <ul className="min-h-0 flex-1 overflow-y-auto text-xs">
         {results.map((s) => (
           <li key={s.sat.id}>
-            <button onClick={() => onPick(s.sat.id)} className={`flex w-full items-center gap-2 rounded px-1 py-1 text-left hover:bg-slate-800 ${selectedId === s.sat.id ? 'bg-cyan-900/50' : ''}`}>
+            <button onClick={() => onPick(s.sat.id)} className={`flex w-full items-center gap-2 rounded px-1 py-1 text-left hover:bg-white/10 ${selectedId === s.sat.id ? 'bg-cyan-900/50' : ''}`}>
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: RISK_COLORS[s.risk.level] }} />
               <span className="flex-1 truncate">{s.sat.name}</span>
               <span className="font-mono text-slate-400">{s.risk.total.toFixed(2)}</span>

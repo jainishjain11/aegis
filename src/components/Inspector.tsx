@@ -39,7 +39,7 @@ export default function Inspector({ state, onClose, onFocus }: { state: SatState
         <div className="text-xs" style={{ color: RISK_COLORS[r.level] }}>{r.level} risk</div>
       </div>
       {table(factors)}
-      <hr className="border-slate-800" />
+      <hr className="border-white/10" />
       {table(rows)}
       <button className="btn w-full" onClick={onFocus}><Crosshair size={12} /> Zoom to satellite</button>
       <pre className="overflow-x-auto rounded bg-black/40 p-2 text-[9px] text-slate-400">{`${state.sat.tle.line1}\n${state.sat.tle.line2}`}</pre>
