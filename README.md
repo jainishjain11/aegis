@@ -31,3 +31,7 @@ TLE-based screen and must not be used for operational decisions.
 
 ## Copilot keys
 A key you enter stays in page memory and is sent only to the provider you pick. Do not deploy this publicly with a shared key.
+
+## Pinned packages
+`overrides` in package.json keeps a single copy of `@cesium/engine` and a `@zip.js/zip.js` release that still exports
+`lib/zip-no-worker.js`. After changing it, delete `node_modules` and `package-lock.json`, then reinstall.

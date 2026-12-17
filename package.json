@@ -1,7 +1,7 @@
 {
   "name": "aegis-orbital",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "cesium": "1.125.0",
+    "cesium": "1.127.0",
     "lucide-react": "0.468.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -29,5 +29,10 @@
   },
   "engines": {
     "node": ">=18.18"
+  },
+  "overrides": {
+    "@cesium/engine": "15.0.0",
+    "@cesium/widgets": "11.0.0",
+    "@zip.js/zip.js": "2.7.73"
   }
 }
